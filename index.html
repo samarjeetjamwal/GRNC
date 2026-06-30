@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samarjeet Jamwal | Accounts Manager Portfolio</title>
+    <!-- Google Fonts for a professional look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .portfolio-card {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0, 20, 40, 0.15), 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #0b2a3e 0%, #1a4b64 100%);
+            padding: 50px 60px 40px 60px;
+            color: white;
+        }
+
+        .header-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-title h1 {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .profile-title h2 {
+            font-size: 20px;
+            font-weight: 500;
+            color: #b0d4e8;
+            margin-bottom: 12px;
+        }
+
+        .profile-title .tagline {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #e3f0f9;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-badge {
+            text-align: right;
+        }
+
+        .contact-badge .badge-item {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 18px;
+            border-radius: 30px;
+            margin: 5px 0;
+            font-size: 14px;
+            color: #d9eaf3;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-badge .badge-item i {
+            margin-right: 8px;
+            color: #7bb8d9;
+        }
+
+        .job-match-banner {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 60px;
+            padding: 14px 30px;
+            display: inline-block;
+            border-left: 6px solid #ffb347;
+        }
+
+        .job-match-banner span {
+            font-weight: 600;
+            color: #ffb347;
+        }
+
+        .job-match-banner i {
+            color: #ffb347;
+            margin-right: 12px;
+        }
+
+        /* Main Body */
+        .body-section {
+            padding: 40px 60px 50px 60px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .header-section {
+                padding: 30px 25px;
+            }
+            .body-section {
+                padding: 30px 25px;
+            }
+            .contact-badge {
+                text-align: left;
+                margin-top: 15px;
+            }
+        }
+
+        /* Left Column: Skills & Fit */
+        .left-panel h3, .right-panel h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5b7f94;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eef4f8;
+            padding-bottom: 10px;
+        }
+
+        .skill-tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .skill-tag {
+            background: #ecf3f8;
+            color: #1d4b63;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .skill-tag.highlight {
+            background: #1d4b63;
+            color: white;
+            border-color: #1d4b63;
+            box-shadow: 0 4px 10px rgba(29, 75, 99, 0.2);
+        }
+
+        .skill-tag i {
+            margin-right: 8px;
+            font-size: 13px;
+        }
+
+        .match-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .match-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f6;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #1e2f3c;
+        }
+
+        .match-list li i {
+            color: #28a745;
+            font-size: 18px;
+            margin-top: 3px;
+            min-width: 22px;
+        }
+
+        .match-list li .req {
+            font-weight: 600;
+            color: #0b2a3e;
+        }
+
+        /* Right Panel: Experience Highlights */
+        .exp-item {
+            margin-bottom: 28px;
+        }
+
+        .exp-item .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 5px;
+        }
+
+        .exp-item .exp-title {
+            font-weight: 700;
+            font-size: 17px;
+            color: #0b2a3e;
+        }
+
+        .exp-item .exp-company {
+            font-weight: 600;
+            color: #2c6a87;
+        }
+
+        .exp-item .exp-date {
+            font-size: 13px;
+            color: #6d8ca0;
+            background: #eef4f8;
+            padding: 3px 14px;
+            border-radius: 30px;
+        }
+
+        .exp-item .exp-desc {
+            font-size: 14px;
+            color: #2d4455;
+            line-height: 1.6;
+            margin-top: 8px;
+            padding-left: 4px;
+            list-style: none;
+        }
+
+        .exp-item .exp-desc li {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exp-item .exp-desc li i {
+            color: #1d4b63;
+            font-size: 12px;
+            width: 16px;
+        }
+
+        .badge-construction {
+            background: #ffedd5;
+            color: #9a5b00;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 30px;
+            margin-left: 8px;
+            display: inline-block;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #6b8a9e;
+            border-top: 1px solid #e2ebf2;
+            padding-top: 30px;
+        }
+
+        .footer-note i {
+            color: #c0392b;
+        }
+        
+        .highlight-number {
+            background: #e1edf5;
+            border-radius: 30px;
+            padding: 2px 12px;
+            font-weight: 700;
+            color: #0b2a3e;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0 15px 0;
+        }
+
+        .stat-item {
+            background: #f5f9fe;
+            padding: 15px 10px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1d4b63;
+        }
+
+        .stat-item .label {
+            font-size: 12px;
+            color: #4d6f83;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 500px) {
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-card">
+        
+        <!-- HEADER SECTION -->
+        <div class="header-section">
+            <div class="header-content">
+                <div class="profile-title">
+                    <h1>Samarjeet Jamwal</h1>
+                    <h2>Senior Finance, Credit Control &amp; Commercial Leader</h2>
+                    <div class="tagline">
+                        <i class="fas fa-map-pin"></i> 20+ Years | India · Kenya · Ghana
+                    </div>
+                </div>
+                <div class="contact-badge">
+                    <div class="badge-item"><i class="fas fa-phone-alt"></i> +91 93179 50702</div>
+                    <div class="badge-item"><i class="fas fa-envelope"></i> samarjeetjamwal@gmail.com</div>
+                    <div class="badge-item"><i class="fas fa-location-dot"></i> Chandigarh, India</div>
+                </div>
+            </div>
+            <!-- Job Match Banner -->
+            <div class="job-match-banner">
+                <i class="fas fa-bullseye"></i> <span>Perfect Match</span> — Accounts Manager | GRN Constructions · Zambia (Infrastructure &amp; Mining)
+            </div>
+        </div>
+
+        <!-- BODY SECTION -->
+        <div class="body-section">
+            <div class="grid-container">
+                <!-- LEFT: Skills & Match to JD -->
+                <div class="left-panel">
+                    <h3><i class="fas fa-check-circle" style="color:#1d4b63; margin-right: 10px;"></i> Mandatory Skills Match</h3>
+                    
+                    <div class="skill-tag-container">
+                        <span class="skill-tag highlight"><i class="fas fa-file-invoice"></i> Financial Statements</span>
+                        <span class="skill-tag highlight"><i class="fas fa-university"></i> Bank Reconciliation</span>
+                        <span class="skill-tag highlight"><i class="fas fa-percent"></i> VAT &amp; WHT</span>
+                        <span class="skill-tag highlight"><i class="fas fa-chart-pie"></i> MIS Reports</span>
+                        <span class="skill-tag highlight"><i class="fas fa-clipboard-check"></i> Statutory Audits</span>
+                        <span class="skill-tag highlight"><i class="fas fa-calculator"></i> Tally &amp; Excel</span>
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <h3><i class="fas fa-flag" style="color:#1d4b63; margin-right: 10px;"></i> Why I'm the Right Fit</h3>
+                        <ul class="match-list">
+                            <li><i class="fas fa-check-circle"></i> <div><span class="req">Construction &amp; Infrastructure Experience:</span> Currently leading commercial &amp; financial ops for large-scale construction projects at TSI Architects &amp; Engineers.</div></li>
+                            <li><i class="fas fa-check-circle"></i> <div><span class="req">African Market Expertise:</span> 8+ years in Kenya &amp; Ghana (FMCG, Retail, Manufacturing) — comfortable with regional business dynamics.</div></li>
+                            <li><i class="fas fa-check-circle"></i> <div><span class="req">End-to-End Finance:</span> Proven track record in preparing financial statements, BRS, VAT/WHT compliance, and managing statutory audits.</div></li>
+                            <li><i class="fas fa-check-circle"></i> <div><span class="req">ERP &amp; Tech Proficiency:</span> Hands-on with Tally ERP, SAP, and advanced Excel — essential for the role.</div></li>
+                            <li><i class="fas fa-check-circle"></i> <div><span class="req">Commercial &amp; Cost Leadership:</span> Achieved 15–20% procurement cost savings and 10% logistics cost reduction through operational efficiency.</div></li>
+                        </ul>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="stat-grid" style="margin-top: 30px;">
+                        <div class="stat-item">
+                            <div class="number">20+</div>
+                            <div class="label">Years Experience</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">3</div>
+                            <div class="label">Countries (India, Kenya, Ghana)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">₹100Cr+</div>
+                            <div class="label">Portfolio Managed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Experience Highlights -->
+                <div class="right-panel">
+                    <h3><i class="fas fa-briefcase" style="color:#1d4b63; margin-right: 10px;"></i> Relevant Experience</h3>
+                    
+                    <!-- Exp 1 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Sr. Manager - Accounts &amp; Commercial</span>
+                            <span class="exp-date">May 2023 – Current</span>
+                        </div>
+                        <div class="exp-company">TSI Architects &amp; Engineers <span class="badge-construction"><i class="fas fa-hard-hat"></i> Construction</span></div>
+                        <ul class="exp-desc">
+                            <li><i class="fas fa-chevron-right"></i> Lead financial &amp; commercial operations for large-scale construction projects.</li>
+                            <li><i class="fas fa-chevron-right"></i> Managed procurement, vendor negotiations &amp; contract administration.</li>
+                            <li><i class="fas fa-chevron-right"></i> <strong>15–20% cost savings</strong> via strategic sourcing.</li>
+                            <li><i class="fas fa-chevron-right"></i> Ensured project budgets &amp; commercial compliance.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Manager - Credit Control &amp; Logistics</span>
+                            <span class="exp-date">Nov 2015 – May 2023</span>
+                        </div>
+                        <div class="exp-company">Devyani Food Industries Ltd (RJ Corp) <span class="badge-construction"><i class="fas fa-globe-africa"></i> Kenya</span></div>
+                        <ul class="exp-desc">
+                            <li><i class="fas fa-chevron-right"></i> Managed AR, Credit Control &amp; Collections for East Africa.</li>
+                            <li><i class="fas fa-chevron-right"></i> Reduced logistics turnaround time by <strong>15%</strong> &amp; costs by <strong>10%</strong>.</li>
+                            <li><i class="fas fa-chevron-right"></i> Oversaw aging analysis, dispute resolution &amp; cash flow reporting.</li>
+                            <li><i class="fas fa-chevron-right"></i> Developed internal controls &amp; AR policies.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 3 -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Manager - Finance, Accounts &amp; Commercial</span>
+                            <span class="exp-date">Jan 2015 – Aug 2015</span>
+                        </div>
+                        <div class="exp-company">Hiralco Limited <span class="badge-construction"><i class="fas fa-globe-africa"></i> Ghana / Nigeria</span></div>
+                        <ul class="exp-desc">
+                            <li><i class="fas fa-chevron-right"></i> Led budgeting, cash flow management &amp; audit coordination.</li>
+                            <li><i class="fas fa-chevron-right"></i> Ensured VAT compliance, tax filing &amp; statutory reporting.</li>
+                            <li><i class="fas fa-chevron-right"></i> Managed fixed assets, inventory &amp; banking relationships.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 4 - additional for AR -->
+                    <div class="exp-item">
+                        <div class="exp-header">
+                            <span class="exp-title">Asst. Manager - Accounts Receivable</span>
+                            <span class="exp-date">Apr 2010 – Jan 2015</span>
+                        </div>
+                        <div class="exp-company">Faces Cosmetics India Ltd</div>
+                        <ul class="exp-desc">
+                            <li><i class="fas fa-chevron-right"></i> Controlled billing, collections &amp; customer reconciliations.</li>
+                            <li><i class="fas fa-chevron-right"></i> Prepared aging reports, bank reconciliations &amp; MIS.</li>
+                            <li><i class="fas fa-chevron-right"></i> Reduced bad debt exposure via proactive credit monitoring.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Languages & Cert -->
+                    <div style="margin-top: 30px; background: #f4f9fe; padding: 18px 20px; border-radius: 20px;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 25px;">
+                            <div><strong><i class="fas fa-language"></i> Languages:</strong> English (Professional), Hindi (Native), Swahili (Professional)</div>
+                            <div><strong><i class="fas fa-certificate"></i> Education:</strong> MBA (Finance) · M.Com · B.Sc (Math)</div>
+                            <div><strong><i class="fas fa-laptop"></i> Systems:</strong> SAP, Tally, Wiza, Techsmith, Vesta · Advanced Excel</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-note">
+                <i class="fas fa-check-circle"></i> Ready to drive financial excellence for GRN Constructions in Zambia · <i class="fas fa-plane"></i> Open to relocation &amp; travel
+            </div>
+        </div>
+    </div>
+</body>
+</html>
